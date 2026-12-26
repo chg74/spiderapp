@@ -3,159 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0f0a07">
-<title>Alankaboot Sport</title>
+<meta name="theme-color" content="#06060e">
+<title>SONY TV</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;font-family:'Cairo',sans-serif;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{
-  --accent:#d4a24e;
-  --accent-2:#b8862f;
-  --accent-glow:rgba(212,162,78,.4);
-  --gold:#e0b96a;
-  --bg:#0f0a07;
-  --bg-2:#1a1410;
-  --card-bg:rgba(212,162,78,0.04);
-  --text-dim:#a89678;
-  --border:rgba(212,162,78,0.12);
-  --safe-top:env(safe-area-inset-top,0px);
-  --safe-bottom:env(safe-area-inset-bottom,0px)
+  --s1:#0a84ff;--s2:#38bdf8;--s3:#1d4ed8;
+  --gold:#f5c451;--gold2:#d4a017;
+  --bg:#06060e;--bg-2:#0c1020;
+  --card:rgba(10,132,255,0.07);--card-hover:rgba(56,189,248,0.14);
+  --text:#ffffff;--text-dim:#8a94b8;--border:rgba(56,189,248,0.22);--glow:rgba(10,132,255,0.55);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
 }
 html,body{overflow-x:hidden;width:100%;position:relative;height:100%}
-body{background:radial-gradient(1200px 600px at 50% -10%,rgba(212,162,78,.10),transparent 60%),radial-gradient(900px 500px at 100% 100%,rgba(184,134,47,.06),transparent 60%),var(--bg);color:#fff;min-height:100vh;overscroll-behavior:none}
+body{background:
+  radial-gradient(1100px 550px at 85% -10%,rgba(10,132,255,.28),transparent 60%),
+  radial-gradient(900px 500px at 0% 45%,rgba(29,78,216,.22),transparent 60%),
+  radial-gradient(1000px 600px at 50% 110%,rgba(56,189,248,.18),transparent 60%),
+  #06060e;
+  color:#fff;min-height:100vh;overscroll-behavior:none}
 
-#vpnBlockScreen{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(circle at 50% 30%,rgba(212,162,78,.20),transparent 60%),linear-gradient(180deg,#0f0a07,#050301);display:none;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;text-align:center;overflow-y:auto}
+/* ═══ SPLASH ═══ */
+#splash{position:fixed;inset:0;background:
+  radial-gradient(1000px 500px at 50% 20%,rgba(10,132,255,.35),transparent 60%),
+  radial-gradient(800px 500px at 50% 90%,rgba(56,189,248,.25),transparent 60%),
+  #06060e;
+  display:flex;justify-content:center;align-items:center;z-index:9999;overflow:hidden}
+#splash.hide{display:none}
+#splash .splash-glow{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.45),transparent 70%);animation:splashPulse 2s ease-in-out infinite}
+@keyframes splashPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.3);opacity:.3}}
+#splash .splash-ring{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(56,189,248,.35);animation:spinRing 10s linear infinite}
+#splash .splash-ring::before{content:'';position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(10,132,255,.25);animation:spinRing 18s linear infinite reverse}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+#splash img{width:55%;max-width:240px;object-fit:contain;filter:drop-shadow(0 0 40px rgba(10,132,255,.75));position:relative;z-index:2;animation:splashIn 2s ease-in-out forwards}
+@keyframes splashIn{
+  0%{opacity:0;transform:scale(.6) rotate(-8deg)}
+  30%{opacity:1;transform:scale(1.08) rotate(3deg)}
+  60%{opacity:1;transform:scale(1) rotate(0deg)}
+  100%{opacity:0;transform:scale(1.4) rotate(0deg)}
+}
+
+/* ═══ ACTIVATION SCREEN ═══ */
+#activationScreen{position:fixed;inset:0;z-index:2147483644;background:
+  radial-gradient(circle at 50% 15%,rgba(10,132,255,.18),transparent 55%),
+  radial-gradient(circle at 50% 90%,rgba(56,189,248,.12),transparent 60%),
+  linear-gradient(180deg,#06060e,#02030a);
+  display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#activationScreen.show{display:flex}
+.activation-card{max-width:420px;width:100%;background:linear-gradient(180deg,#0e1526,#0a0f1c);border-radius:28px;padding:34px 26px 26px;text-align:center;border:1px solid rgba(56,189,248,.18);box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04);animation:actIn .4s ease;position:relative;overflow:hidden}
+.activation-card::before{content:'';position:absolute;top:0;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,var(--s1),var(--s2),transparent);opacity:.8}
+@keyframes actIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.act-logo-wrap{width:88px;height:88px;margin:0 auto 16px;border-radius:26px;background:linear-gradient(135deg,#0a84ff,#38bdf8);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(10,132,255,.5);position:relative}
+.act-logo-wrap::after{content:'';position:absolute;inset:-6px;border-radius:32px;border:2px dashed rgba(56,189,248,.35);animation:spinRing 12s linear infinite}
+.act-logo-wrap img{width:56px;height:56px;object-fit:contain;border-radius:14px}
+.activation-title{color:#fff;font-size:25px;font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,#fff,#9ecbff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.activation-sub{color:#8a94b8;font-size:13.5px;line-height:1.9;font-weight:600;margin-bottom:2px}
+.activation-input{width:100%;padding:17px;background:#080c16;border:1.5px solid rgba(56,189,248,.22);border-radius:16px;color:#fff;font-size:20px;text-align:center;letter-spacing:8px;font-family:'Cairo',sans-serif;margin:22px 0 14px;outline:none;transition:.2s;font-weight:800}
+.activation-input::placeholder{color:#3d4a6b;letter-spacing:6px;font-weight:600}
+.activation-input:focus{border-color:var(--s2);box-shadow:0 0 0 4px rgba(56,189,248,.12),0 0 20px rgba(10,132,255,.25)}
+.activation-error{display:none;color:#ff8080;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.28);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;margin:0 0 14px;text-align:center;animation:errShake .35s ease;line-height:1.6}
+@keyframes errShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.activation-btn{width:100%;padding:16px;border:0;border-radius:16px;font-size:16px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;margin-bottom:12px;display:block;text-align:center;text-decoration:none;transition:.15s;position:relative;overflow:hidden}
+.activation-btn:active{transform:scale(.98)}
+.activation-btn.activate{background:linear-gradient(180deg,#4da3ff,#0a84ff);color:#fff;box-shadow:0 10px 28px rgba(10,132,255,.4)}
+.activation-btn.activate:disabled{opacity:.6;cursor:not-allowed}
+.activation-btn.activate.loading{color:transparent}
+.activation-btn.activate.loading::after{content:'';position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.activation-btn.telegram{background:linear-gradient(180deg,#38bdf8,#0ea5e9);color:#fff;box-shadow:0 10px 28px rgba(14,165,233,.35);margin-bottom:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.activation-btn.telegram svg{width:20px;height:20px;fill:#fff}
+.activation-note{color:#5a6688;font-size:11px;font-weight:600;margin-top:16px;line-height:1.7}
+
+/* ═══ VPN / LOCK SCREENS ═══ */
+#vpnBlockScreen{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(circle at 50% 30%,rgba(10,132,255,.25),transparent 60%),linear-gradient(180deg,#06060e,#02030a);display:none;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;text-align:center;overflow-y:auto}
 #vpnBlockScreen.show{display:flex}
-.vpn-shield-icon{width:130px;height:130px;border-radius:36px;background:linear-gradient(135deg,#d4a24e,#8b5a1a);display:flex;align-items:center;justify-content:center;margin-bottom:30px;box-shadow:0 20px 80px rgba(212,162,78,.5);animation:vpnPulse 1.8s ease-in-out infinite;position:relative;flex-shrink:0}
-.vpn-shield-icon::after{content:'';position:absolute;inset:-8px;border-radius:42px;border:2px dashed rgba(212,162,78,.4);animation:rotateRing 8s linear infinite}
-@keyframes rotateRing{to{transform:rotate(360deg)}}
-@keyframes vpnPulse{0%,100%{transform:scale(1);box-shadow:0 20px 80px rgba(212,162,78,.5)}50%{transform:scale(1.08);box-shadow:0 20px 100px rgba(212,162,78,.8)}}
+.vpn-shield-icon{width:130px;height:130px;border-radius:36px;background:linear-gradient(135deg,#0a84ff,#38bdf8);display:flex;align-items:center;justify-content:center;margin-bottom:30px;box-shadow:0 20px 80px rgba(10,132,255,.6);animation:vpnPulse 1.8s ease-in-out infinite;position:relative;flex-shrink:0}
+.vpn-shield-icon::after{content:'';position:absolute;inset:-8px;border-radius:42px;border:2px dashed rgba(56,189,248,.5);animation:spinRing 8s linear infinite}
+@keyframes vpnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .vpn-shield-icon svg{width:68px;height:68px;fill:#fff}
 .vpn-big-title{color:#fff;font-size:28px;font-weight:900;margin-bottom:14px}
-.vpn-big-sub{color:#c8b8a0;font-size:15px;line-height:2.1;font-weight:600;max-width:400px;margin-bottom:26px}
-.vpn-big-sub b{color:#e0b96a;font-weight:900}
-.vpn-steps{background:rgba(212,162,78,.05);border:1px solid rgba(212,162,78,.15);border-radius:20px;padding:20px 24px;margin-bottom:26px;max-width:400px;width:100%;text-align:right}
-.vpn-steps .step{display:flex;align-items:center;gap:12px;padding:10px 0;color:#e8dfd0;font-size:13.5px;font-weight:700;line-height:1.6}
-.vpn-steps .step .num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#d4a24e,#8b5a1a);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;color:#fff}
-.vpn-steps .step:not(:last-child){border-bottom:1px dashed rgba(212,162,78,.12)}
-.vpn-refresh-btn{background:linear-gradient(135deg,#d4a24e,#8b5a1a);border:none;color:#fff;padding:16px 44px;border-radius:100px;font-size:15px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(212,162,78,.4);display:flex;align-items:center;gap:10px;transition:.2s;margin-top:10px}
+.vpn-big-sub{color:#b8c2e0;font-size:15px;line-height:2.1;font-weight:600;max-width:400px;margin-bottom:26px}
+.vpn-big-sub b{color:#38bdf8;font-weight:900}
+.vpn-steps{background:rgba(10,132,255,.08);border:1px solid rgba(56,189,248,.22);border-radius:20px;padding:20px 24px;margin-bottom:26px;max-width:400px;width:100%;text-align:right}
+.vpn-steps .step{display:flex;align-items:center;gap:12px;padding:10px 0;color:#e0e8ff;font-size:13.5px;font-weight:700;line-height:1.6}
+.vpn-steps .step .num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#38bdf8);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;color:#fff}
+.vpn-steps .step:not(:last-child){border-bottom:1px dashed rgba(56,189,248,.15)}
+.vpn-refresh-btn{background:linear-gradient(135deg,#0a84ff,#38bdf8);border:none;color:#fff;padding:16px 44px;border-radius:100px;font-size:15px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,132,255,.5);display:flex;align-items:center;gap:10px;transition:.2s;margin-top:10px}
 .vpn-refresh-btn:active{transform:scale(.96)}
 .vpn-refresh-btn svg{width:20px;height:20px;fill:#fff}
-.vpn-status{margin-top:20px;color:#8a7a60;font-size:12px;font-weight:600;line-height:1.8}
-.vpn-status .dot-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d4a24e;margin-inline-end:6px;animation:blink 1.2s infinite}
+.vpn-status{margin-top:20px;color:#6a7699;font-size:12px;font-weight:600;line-height:1.8}
+.vpn-status .dot-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#38bdf8;margin-inline-end:6px;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.3}}
 
-#lockedScreen{position:fixed;inset:0;z-index:2147483647;background:linear-gradient(180deg,#050301,#0f0a07);display:none;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;text-align:center}
+#lockedScreen{position:fixed;inset:0;z-index:2147483647;background:linear-gradient(180deg,#02030a,#06060e);display:none;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;text-align:center}
 #lockedScreen.show{display:flex}
-.lock-big-icon{width:120px;height:120px;border-radius:32px;background:linear-gradient(135deg,#d4a24e,#8b5a1a);display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 20px 70px rgba(212,162,78,.5);animation:lockPulse 1.8s ease-in-out infinite}
-@keyframes lockPulse{0%,100%{transform:scale(1);box-shadow:0 20px 70px rgba(212,162,78,.5)}50%{transform:scale(1.08);box-shadow:0 20px 90px rgba(212,162,78,.8)}}
+.lock-big-icon{width:120px;height:120px;border-radius:32px;background:linear-gradient(135deg,#0a84ff,#38bdf8);display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 20px 70px rgba(10,132,255,.6);animation:lockPulse 1.8s ease-in-out infinite}
+@keyframes lockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .lock-big-icon svg{width:64px;height:64px;fill:#fff}
 .lock-big-title{color:#fff;font-size:26px;font-weight:900;margin-bottom:12px}
-.lock-big-sub{color:#c8b8a0;font-size:14.5px;line-height:2;font-weight:600;max-width:380px;margin-bottom:30px}
-.lock-big-sub b{color:#e0b96a;font-weight:900}
-.lock-refresh-btn{background:linear-gradient(135deg,#d4a24e,#8b5a1a);border:none;color:#fff;padding:16px 40px;border-radius:100px;font-size:15px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(212,162,78,.4);display:flex;align-items:center;gap:10px;transition:.2s}
+.lock-big-sub{color:#b8c2e0;font-size:14.5px;line-height:2;font-weight:600;max-width:380px;margin-bottom:30px}
+.lock-big-sub b{color:#38bdf8;font-weight:900}
+.lock-refresh-btn{background:linear-gradient(135deg,#0a84ff,#38bdf8);border:none;color:#fff;padding:16px 40px;border-radius:100px;font-size:15px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,132,255,.5);display:flex;align-items:center;gap:10px;transition:.2s}
 .lock-refresh-btn:active{transform:scale(.96)}
 .lock-refresh-btn svg{width:20px;height:20px;fill:#fff}
 
-/* ═══ SPLASH — الشفط بسرعة ثابتة (linear) ═══ */
-#splash{position:fixed;inset:0;background:radial-gradient(1200px 600px at 50% -10%,rgba(212,162,78,.10),transparent 60%),radial-gradient(900px 500px at 100% 100%,rgba(184,134,47,.06),transparent 60%),#0f0a07;display:flex;justify-content:center;align-items:center;z-index:9999;overflow:hidden}
-#splash.hide{display:none}
-#splash img{width:45%;max-width:200px;object-fit:contain;filter:drop-shadow(0 0 30px rgba(212,162,78,.25));animation:suckIn 2s linear forwards}
-@keyframes suckIn{
-  0%{opacity:1;transform:scale(1)}
-  100%{opacity:0;transform:scale(0)}
-}
-
-#app{display:none;opacity:0;transition:opacity .5s;min-height:100vh;padding-top:calc(var(--safe-top) + 12px);padding-bottom:calc(96px + var(--safe-bottom));position:relative;z-index:1;background:transparent}
+/* ═══ APP ═══ */
+#app{display:none;opacity:0;transition:opacity .5s;min-height:100vh;padding-top:calc(var(--safe-top) + 12px);padding-bottom:calc(96px + var(--safe-bottom));position:relative;z-index:1}
 #app.show{display:block;opacity:1}
-.app-topbar{position:sticky;top:0;z-index:50;padding:6px 14px 12px;margin:0 -12px 14px;background:linear-gradient(180deg,rgba(15,10,7,.9),rgba(15,10,7,.6) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+.app-topbar{position:sticky;top:0;z-index:50;padding:8px 14px 14px;background:linear-gradient(180deg,rgba(6,6,14,.92),rgba(6,6,14,.55) 70%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .app-topbar-inner{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
-.app-logo{width:38px;height:38px;border-radius:11px;background:rgba(212,162,78,.06);padding:4px;border:1px solid var(--border);object-fit:contain;flex-shrink:0}
-.app-title-wrap{flex:1;min-width:0;text-align:right}
-.app-title{color:#fff;font-size:14px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-subtitle{color:var(--text-dim);font-size:10.5px;font-weight:600;margin-top:2px;display:flex;align-items:center;gap:5px}
-.app-subtitle .live-ind{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);animation:blink 1.2s infinite}
-.app-topbar-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#d4a24e,#8b5a1a);display:flex;justify-content:center;align-items:center;flex-shrink:0;text-decoration:none;box-shadow:0 6px 16px rgba(212,162,78,.35)}
-.app-topbar-btn svg{width:20px;height:20px;fill:#fff}
+.topbar-btn{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,rgba(10,132,255,.18),rgba(56,189,248,.12));border:1px solid var(--border);display:flex;justify-content:center;align-items:center;flex-shrink:0;cursor:pointer;transition:.2s;text-decoration:none}
+.topbar-btn:active{transform:scale(.92);background:linear-gradient(135deg,rgba(10,132,255,.35),rgba(56,189,248,.25))}
+.topbar-btn svg{width:20px;height:20px;fill:#cfe4ff}
+.app-logo{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,rgba(10,132,255,.15),rgba(56,189,248,.08));padding:4px;border:1px solid var(--border);object-fit:contain;flex-shrink:0}
+.app-title-wrap{flex:1;min-width:0;text-align:right;padding-inline-end:6px}
+.app-title{color:#fff;font-size:16px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,#fff,#9ecbff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.app-subtitle{color:var(--text-dim);font-size:10.5px;font-weight:600;margin-top:3px;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.app-subtitle .live-ind{width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation:blink 1.2s infinite}
+
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:9998;opacity:0;visibility:hidden;transition:.3s}
+.drawer-overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:280px;max-width:82vw;background:linear-gradient(180deg,#0c1020,#06060e);border-left:1px solid var(--border);z-index:9999;transform:translateX(105%);transition:transform .35s cubic-bezier(.16,1,.3,1);padding:calc(var(--safe-top) + 24px) 20px 24px;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.7)}
+.drawer.show{transform:translateX(0)}
+.drawer-header{display:flex;align-items:center;gap:12px;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.drawer-header img{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,rgba(10,132,255,.15),rgba(56,189,248,.08));padding:5px;border:1px solid var(--border);object-fit:contain}
+.drawer-header .dh-title{color:#fff;font-size:17px;font-weight:900;background:linear-gradient(90deg,#fff,#9ecbff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.drawer-header .dh-sub{color:var(--text-dim);font-size:11px;font-weight:600;margin-top:3px}
+.drawer-close{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:rgba(56,189,248,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.drawer-close svg{width:16px;height:16px;fill:#9ecbff}
+.drawer-item{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;background:rgba(10,132,255,.06);border:1px solid var(--border);color:#fff;text-decoration:none;font-weight:800;font-size:14px;margin-bottom:12px;cursor:pointer;transition:.2s;font-family:'Cairo',sans-serif;width:100%}
+.drawer-item:active{transform:scale(.97);background:rgba(56,189,248,.15)}
+.drawer-item .di-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.drawer-item.tg .di-icon{background:linear-gradient(135deg,#229ED9,#0d8ac0)}
+.drawer-item.exit .di-icon{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.drawer-item .di-icon svg{width:20px;height:20px;fill:#fff}
+.drawer-item .di-text{flex:1;text-align:right}
+.drawer-item .di-text small{display:block;color:var(--text-dim);font-size:10.5px;font-weight:600;margin-top:2px}
+.drawer-footer{margin-top:auto;text-align:center;color:var(--text-dim);font-size:11px;font-weight:600;line-height:1.8;padding-top:16px}
+.drawer-footer b{color:#38bdf8;font-weight:900}
+
 .app-content{max-width:640px;margin:0 auto;padding:0 12px;transition:max-width .3s ease}
-.section-title{display:flex;align-items:center;gap:10px;color:#fff;font-size:15px;font-weight:800;margin:6px 4px 14px}
-.section-title::before{content:'';width:3px;height:16px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 0 12px var(--accent-glow)}
-.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(212,162,78,.35),transparent)}
+.section-title{display:flex;align-items:center;gap:10px;color:#fff;font-size:15px;font-weight:900;margin:6px 4px 14px}
+.section-title::before{content:'';width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:0 0 14px var(--glow)}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(56,189,248,.5),transparent)}
 .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:380px){.grid-cards{gap:8px}}
-.card{background:var(--card-bg);border:1px solid rgba(212,162,78,.15);border-radius:16px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:all .25s ease;position:relative;min-height:120px;box-shadow:0 4px 15px rgba(0,0,0,.5);overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:15%;right:15%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6;transition:opacity .3s}
-.card:hover::before,.card:active::before{opacity:1;box-shadow:0 0 10px var(--accent)}
-.card:active{transform:scale(.94);background:rgba(212,162,78,.08);border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
-.card .card-logo{width:60px;height:60px;object-fit:contain;border-radius:12px;background:rgba(212,162,78,.04);padding:6px;flex-shrink:0;transition:transform .3s}
+.card{background:linear-gradient(160deg,rgba(10,132,255,.12),rgba(56,189,248,.05));border:1px solid var(--border);border-radius:20px;padding:16px 8px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:all .25s ease;position:relative;min-height:124px;box-shadow:0 6px 20px rgba(0,0,0,.4);overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--s2),var(--s1),transparent);opacity:.7;transition:opacity .3s}
+.card:active{transform:scale(.94);background:linear-gradient(160deg,rgba(56,189,248,.22),rgba(10,132,255,.12));border-color:var(--s2);box-shadow:0 0 24px var(--glow)}
+.card .card-logo{width:62px;height:62px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.03);padding:6px;flex-shrink:0;transition:transform .3s}
 .card:active .card-logo{transform:scale(1.1)}
-.card .card-logo.placeholder{display:flex;align-items:center;justify-content:center;font-size:26px;color:rgba(212,162,78,.25)}
-.card .card-name{color:#f0e6d4;font-size:12px;font-weight:800;text-align:center;line-height:1.4;width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;padding:0 2px}
-.card.offline{opacity:.45;filter:grayscale(1)}
-.card.offline::before{background:rgba(255,255,255,.1);box-shadow:none}
+.card .card-logo.placeholder{display:flex;align-items:center;justify-content:center;font-size:26px;color:rgba(56,189,248,.4);border-radius:50%}
+.card .card-name{color:#eaf2ff;font-size:12px;font-weight:800;text-align:center;line-height:1.4;width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;padding:0 2px}
+.card.offline{opacity:.4;filter:grayscale(1)}
+
 .loading-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;gap:16px;color:var(--text-dim);font-size:12.5px;font-weight:700}
-.spinner{width:52px;height:52px;border-radius:50%;border:3px solid rgba(212,162,78,.08);border-top-color:var(--accent);border-right-color:var(--accent-2);animation:spin 1s linear infinite;box-shadow:0 0 24px var(--accent-glow)}
-@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:52px;height:52px;border-radius:50%;border:3px solid rgba(10,132,255,.1);border-top-color:var(--s2);border-right-color:var(--s1);animation:spin 1s linear infinite;box-shadow:0 0 24px var(--glow)}
+
 .back-row{margin:0 4px 12px}
-.back-cat-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(212,162,78,.06);color:#fff;padding:8px 16px;border-radius:100px;border:1px solid var(--border);font-weight:700;font-size:12.5px;cursor:pointer;font-family:'Cairo',sans-serif;transition:.2s}
-.back-cat-btn:active{background:rgba(212,162,78,.15);border-color:var(--accent)}
+.back-cat-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(10,132,255,.15),rgba(56,189,248,.08));color:#fff;padding:9px 18px;border-radius:100px;border:1px solid var(--border);font-weight:800;font-size:12.5px;cursor:pointer;font-family:'Cairo',sans-serif;transition:.2s}
+.back-cat-btn:active{background:rgba(56,189,248,.25);border-color:var(--s2)}
 .back-cat-btn svg{width:14px;height:14px;fill:currentColor}
-.live-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;margin:0 0 16px;background:linear-gradient(135deg,rgba(212,162,78,.12),rgba(184,134,47,.06));border:1px solid rgba(212,162,78,.25);border-radius:16px;box-shadow:0 4px 20px rgba(212,162,78,.1)}
-.live-header .lh-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;justify-content:center;align-items:center;flex-shrink:0;box-shadow:0 4px 12px var(--accent-glow)}
-.live-header .lh-icon svg{width:20px;height:20px;fill:#fff}
+
+.live-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;margin:0 0 16px;background:linear-gradient(135deg,rgba(10,132,255,.2),rgba(56,189,248,.1));border:1px solid rgba(56,189,248,.3);border-radius:20px;box-shadow:0 6px 24px rgba(10,132,255,.15)}
+.live-header .lh-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--s3),var(--s1));display:flex;justify-content:center;align-items:center;flex-shrink:0;box-shadow:0 6px 18px var(--glow)}
+.live-header .lh-icon svg{width:22px;height:22px;fill:#fff}
 .live-header .lh-text{flex:1;text-align:right;padding-inline-end:10px}
-.live-header .lh-title{color:#fff;font-size:14px;font-weight:800}
-.live-header .lh-sub{color:#d4bf9a;font-size:10.5px;font-weight:600;margin-top:2px}
-.live-header .lh-count{background:rgba(212,162,78,.15);color:var(--accent);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800;border:1px solid rgba(212,162,78,.3)}
-.app-bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:80;background:linear-gradient(180deg,rgba(15,10,7,.85),rgba(15,10,7,.98));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(212,162,78,.1);padding:8px 4px calc(8px + var(--safe-bottom));display:flex;justify-content:space-around;align-items:center;transition:max-width .3s ease}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:14px;cursor:pointer;text-decoration:none;color:var(--text-dim);font-size:9.5px;font-weight:700;font-family:'Cairo',sans-serif;background:transparent;border:none;min-width:54px;transition:.2s}
+.live-header .lh-title{color:#fff;font-size:14.5px;font-weight:900}
+.live-header .lh-sub{color:#b8c6e8;font-size:10.5px;font-weight:600;margin-top:2px}
+.live-header .lh-count{background:linear-gradient(135deg,var(--s2),var(--s1));color:#fff;padding:7px 15px;border-radius:100px;font-size:12.5px;font-weight:900;box-shadow:0 4px 14px var(--glow)}
+
+.app-bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:80;background:linear-gradient(180deg,rgba(6,6,14,.85),rgba(6,6,14,.98));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--border);padding:8px 4px calc(8px + var(--safe-bottom));display:flex;justify-content:space-around;align-items:center;transition:max-width .3s ease}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px;border-radius:14px;cursor:pointer;text-decoration:none;color:var(--text-dim);font-size:9.5px;font-weight:800;font-family:'Cairo',sans-serif;background:transparent;border:none;min-width:56px;transition:.2s}
 .nav-item svg{width:22px;height:22px;fill:currentColor;transition:.2s}
-.nav-item.active{color:var(--accent);background:rgba(212,162,78,.1)}
-.nav-item.active svg{filter:drop-shadow(0 0 6px var(--accent-glow))}
-.toast{position:fixed;bottom:calc(90px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;padding:11px 22px;border-radius:100px;font-weight:700;font-size:12.5px;z-index:999999;opacity:0;transition:.35s;pointer-events:none;font-family:'Cairo',sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(212,162,78,.4)}
+.nav-item.active{color:#9ecbff;background:linear-gradient(135deg,rgba(10,132,255,.2),rgba(56,189,248,.12))}
+.nav-item.active svg{filter:drop-shadow(0 0 8px var(--glow))}
+
+.toast{position:fixed;bottom:calc(90px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:linear-gradient(135deg,var(--s3),var(--s1));color:#fff;padding:12px 24px;border-radius:100px;font-weight:800;font-size:12.5px;z-index:999999;opacity:0;transition:.35s;pointer-events:none;font-family:'Cairo',sans-serif;white-space:nowrap;box-shadow:0 8px 28px var(--glow)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.error{background:linear-gradient(180deg,#c93838,#8b1a1a);box-shadow:0 8px 24px rgba(201,56,56,.4)}
-.toast.success{background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 8px 24px rgba(34,197,94,.4)}
+.toast.error{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 8px 28px rgba(239,68,68,.5)}
+.toast.success{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 8px 28px rgba(16,185,129,.5)}
+
 .player-download-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:20px}
 .player-download-modal.show{display:flex;animation:fadeInModal .3s}
 @keyframes fadeInModal{from{opacity:0}to{opacity:1}}
-.pdm-panel{width:100%;max-width:420px;background:linear-gradient(180deg,#1a1410,#0f0a07);border-radius:24px;border:1px solid rgba(212,162,78,.3);padding:30px 24px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.8);animation:popIn .35s cubic-bezier(.16,1,.3,1)}
+.pdm-panel{width:100%;max-width:420px;background:linear-gradient(180deg,#0c1020,#06060e);border-radius:26px;border:1px solid var(--border);padding:30px 24px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.8);animation:popIn .35s cubic-bezier(.16,1,.3,1)}
 @keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-.pdm-icon{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,#d4a24e,#8b5a1a);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 12px 40px rgba(212,162,78,.3)}
+.pdm-icon{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--s3),var(--s1));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 12px 40px var(--glow)}
 .pdm-icon svg{width:44px;height:44px;fill:#fff}
 .pdm-title{color:#fff;font-size:19px;font-weight:900;margin-bottom:8px}
-.pdm-sub{color:#a89678;font-size:13px;line-height:1.8;font-weight:600;margin-bottom:22px}
+.pdm-sub{color:var(--text-dim);font-size:13px;line-height:1.8;font-weight:600;margin-bottom:22px}
 .pdm-btn{width:100%;padding:16px 18px;border:0;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;transition:.15s;color:#fff;text-decoration:none;margin-bottom:10px}
 .pdm-btn:active{transform:scale(.97)}
-.pdm-btn.mx{background:linear-gradient(135deg,#d4a24e,#8b5a1a);box-shadow:0 10px 30px rgba(212,162,78,.3)}
+.pdm-btn.mx{background:linear-gradient(135deg,var(--s3),var(--s1));box-shadow:0 10px 30px var(--glow)}
 .pdm-btn.vlc{background:linear-gradient(135deg,#ff8c1a,#e85d00);box-shadow:0 10px 30px rgba(255,107,0,.4)}
-.pdm-btn.close{background:transparent;color:#8a7a60;border:1px solid rgba(212,162,78,.15);font-size:13px;padding:12px;margin-top:6px}
-.pdm-note{color:#7a6a50;font-size:11px;text-align:center;margin-top:14px;line-height:1.7;font-weight:600}
+.pdm-btn.close{background:transparent;color:var(--text-dim);border:1px solid var(--border);font-size:13px;padding:12px;margin-top:6px}
+.pdm-note{color:#5a6688;font-size:11px;text-align:center;margin-top:14px;line-height:1.7;font-weight:600}
+
 @media (min-width: 768px) {
     .grid-cards { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .app-content { max-width: 1000px; }
-    .app-topbar-inner { max-width: 1000px; }
-    .app-bottomnav { max-width: 1000px; margin: 0 auto; border-radius: 20px 20px 0 0; border-left: 1px solid rgba(212,162,78,.1); border-right: 1px solid rgba(212,162,78,.1); }
-    .card .card-logo { width: 70px; height: 70px; }
+    .app-content, .app-topbar-inner { max-width: 1000px; }
+    .app-bottomnav { max-width: 1000px; margin: 0 auto; border-radius: 20px 20px 0 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .card .card-logo { width: 72px; height: 72px; }
     .card .card-name { font-size: 13px; }
 }
 @media (min-width: 1024px) {
     .grid-cards { grid-template-columns: repeat(5, 1fr); gap: 20px; }
-    .app-content { max-width: 1300px; }
-    .app-topbar-inner { max-width: 1300px; }
-    .app-bottomnav { max-width: 1300px; }
-    .card { min-height: 150px; padding: 20px 10px 14px; }
-    .card .card-logo { width: 85px; height: 85px; }
+    .app-content, .app-topbar-inner, .app-bottomnav { max-width: 1300px; }
+    .card { min-height: 155px; padding: 20px 10px 15px; }
+    .card .card-logo { width: 88px; height: 88px; }
     .card .card-name { font-size: 14px; }
 }
 @media (min-width: 1400px) {
     .grid-cards { grid-template-columns: repeat(6, 1fr); gap: 22px; }
-    .app-content { max-width: 1600px; }
-    .app-topbar-inner { max-width: 1600px; }
-    .app-bottomnav { max-width: 1600px; }
-    .card { min-height: 170px; }
+    .app-content, .app-topbar-inner, .app-bottomnav { max-width: 1600px; }
+    .card { min-height: 175px; }
     .card .card-logo { width: 100px; height: 100px; }
     .card .card-name { font-size: 15px; }
 }
@@ -165,12 +231,28 @@ body{background:radial-gradient(1200px 600px at 50% -10%,rgba(212,162,78,.10),tr
     .card { min-height: 100px; padding: 10px 6px 8px; }
     .card .card-logo { width: 50px; height: 50px; }
     .card .card-name { font-size: 11px; }
-    .app-bottomnav { padding: 4px 4px calc(4px + var(--safe-bottom)); }
-    .nav-item svg { width: 18px; height: 18px; }
 }
 </style>
 </head>
 <body>
+
+<!-- ACTIVATION SCREEN -->
+<div id="activationScreen">
+<div class="activation-card">
+<div class="act-logo-wrap"><img src="https://i.postimg.cc/1537QCbX/sonytv.png" alt="SONY TV"></div>
+<h1 class="activation-title">تفعيل التطبيق</h1>
+<p class="activation-sub">أدخل كود التفعيل للمتابعة.</p>
+<p class="activation-sub">للحصول على الكود انضم إلى قناة التليجرام.</p>
+<input type="text" class="activation-input" id="activationInput" placeholder="XXXX" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="activation-error" id="activationError"></div>
+<button class="activation-btn activate" id="activateBtn" onclick="submitActivation()">تفعيل</button>
+<a class="activation-btn telegram" href="https://t.me/sony_gamer04" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+انضمام للقناة للحصول على الكود
+</a>
+<p class="activation-note">🔒 التطبيق محمي — أي محاولة تلاعب تؤدي إلى القفل</p>
+</div>
+</div>
 
 <div id="vpnBlockScreen">
 <div class="vpn-shield-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
@@ -193,20 +275,28 @@ body{background:radial-gradient(1200px 600px at 50% -10%,rgba(212,162,78,.10),tr
 </div>
 
 <div id="splash">
-<img src="https://i.postimg.cc/dt6rtVCX/ALANKBOT-TV.png" alt="Alankaboot">
+<div class="splash-glow"></div>
+<div class="splash-ring"></div>
+<img src="https://i.postimg.cc/1537QCbX/sonytv.png" alt="SONY TV">
 </div>
 
 <div id="app">
 <div class="app-topbar">
 <div class="app-topbar-inner">
-<img class="app-logo" src="https://i.postimg.cc/dt6rtVCX/ALANKBOT-TV.png" alt="">
+<button class="topbar-btn" onclick="openDrawer()" aria-label="menu">
+<svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+</button>
+<img class="app-logo" src="https://i.postimg.cc/1537QCbX/sonytv.png" alt="">
 <div class="app-title-wrap">
-<div class="app-title">Alankaboot Sport</div>
+<div class="app-title">SONY TV</div>
 <div class="app-subtitle"><span class="live-ind"></span><span>البث المباشر للقنوات</span></div>
 </div>
-<a class="app-topbar-btn" href="https://t.me/alankabootsport" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+<a class="topbar-btn" href="https://t.me/sony_gamer04" target="_blank" rel="noopener" aria-label="telegram">
+<svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+</a>
 </div>
 </div>
+
 <div class="app-content">
 <div id="viewCategories">
 <div class="section-title">الأقسام</div>
@@ -232,9 +322,30 @@ body{background:radial-gradient(1200px 600px at 50% -10%,rgba(212,162,78,.10),tr
 <div class="app-bottomnav" id="bottomNav" style="display:none">
 <button class="nav-item active" onclick="navHome()"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>الرئيسية</button>
 <button class="nav-item" onclick="navLive()"><svg viewBox="0 0 24 24"><path d="M21 6h-7.59l3.29-3.29L16 2l-4 4-4-4-1.29 1.41L10.59 6H3c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>القنوات</button>
-<a class="nav-item" href="https://t.me/alankabootsport" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>تيليجرام</a>
-<a class="nav-item" href="https://t.me/boost/alankabootsport" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>ادعمنا</a>
-<a class="nav-item" href="https://t.me/omrmejo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>المطور</a>
+<a class="nav-item" href="https://t.me/sony_gamer04" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>تيليجرام</a>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+<div class="drawer-header">
+<img src="https://i.postimg.cc/1537QCbX/sonytv.png" alt="">
+<div>
+<div class="dh-title">SONY TV</div>
+<div class="dh-sub">قائمة التطبيق</div>
+</div>
+<button class="drawer-close" onclick="closeDrawer()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+</div>
+<a class="drawer-item tg" href="https://t.me/sony_gamer04" target="_blank" rel="noopener">
+<span class="di-icon"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span>
+<span class="di-text">قناة تيليجرام<small>تابع كل جديد</small></span>
+</a>
+<button class="drawer-item exit" onclick="exitApp()">
+<span class="di-icon"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></span>
+<span class="di-text">خروج من التطبيق<small>إغلاق التطبيق نهائياً</small></span>
+</button>
+<div class="drawer-footer">
+SONY TV © 2025<br>جميع الحقوق محفوظة
+</div>
 </div>
 
 <div class="player-download-modal" id="playerDownloadModal">
@@ -499,6 +610,7 @@ var viewCategories = $('viewCategories'), viewChannels = $('viewChannels');
 var viewLive = $('viewLive'), liveList = $('liveList'), liveCount = $('liveCount');
 var catTitle = $('catTitle'), toast = $('toast');
 var bottomNav = $('bottomNav'), downloadModal = $('playerDownloadModal');
+var drawer = $('drawer'), drawerOverlay = $('drawerOverlay');
 var categoriesData = [];
 window.categoriesData = categoriesData;
 var currentCatIndex = -1;
@@ -512,193 +624,165 @@ toast.classList.add('show');
 clearTimeout(showToast._t);
 showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2500);
 }
+window.showToast = showToast;
 
-/* ═══ SPLASH: 2 ثانية (نفس مدة الـ animation) ثم تظهر القنوات ═══ */
-setTimeout(function(){
-splash.classList.add('hide');
-enterApp();
-}, 2000);
+/* ═══════════════════════════════════════
+   🔐 ACTIVATION SYSTEM
+═══════════════════════════════════════ */
+var ACTIVATION_KEY = 'sony_tv_activation_code';
+var currentAppCode = '';
+var activationWatcherStarted = false;
 
-function enterApp(){
-if(appStarted) return;
-appStarted = true;
-app.classList.add('show');
-bottomNav.style.display = 'flex';
+function getSavedCode(){
+  try{ return localStorage.getItem(ACTIVATION_KEY) || ''; }catch(e){ return ''; }
 }
-
-var categoriesRef = null, viewerRef = null, heartbeatInt = null;
-function initFirebase(){
-categoriesRef = fdb.ref('categories');
-viewerRef = fdb.ref('viewers/' + MY_ID);
-window.categoriesRef = categoriesRef;
-window.viewerRef = viewerRef;
-categoriesRef.on('value', function(snap){
-try{
-const raw = snap.val();
-if(!raw){ categoriesData = []; window.categoriesData = categoriesData; }
-else{
-let parsed = null;
-try{ parsed = typeof raw === 'string' ? JSON.parse(raw) : raw; }catch(e){ parsed = null; }
-categoriesData = Array.isArray(parsed) ? parsed : [];
-window.categoriesData = categoriesData;
+function setSavedCode(v){
+  try{ localStorage.setItem(ACTIVATION_KEY, v); }catch(e){}
 }
-renderCurrentView();
-}catch(e){}
-}, function(err){});
-function sendHeartbeat(){ try{ viewerRef.set(Date.now()); }catch(e){} }
-sendHeartbeat();
-heartbeatInt = setInterval(sendHeartbeat, 8000);
-window.heartbeatInterval = heartbeatInt;
-try{ viewerRef.onDisconnect().remove(); }catch(e){}
-}
-initFirebase();
-
-function renderCurrentView(){
-if(currentCatIndex === -1) renderCategories();
-else renderChannels(currentCatIndex);
-}
-function escapeHtml(s){
-return String(s).replace(/[&<>"']/g, function(ch){
-return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
-});
-}
-function loadingHtml(text){
-return '<div class="loading-wrap" style="grid-column:1/-1"><div class="spinner"></div><span>'+(text||'جاري التحميل...')+'</span></div>';
-}
-function renderCategories(){
-if(!categoriesData.length){
-catsGrid.innerHTML = '<div class="loading-wrap" style="grid-column:1/-1"><div class="spinner"></div><span>جاري التحميل...</span></div>';
-setTimeout(function(){
-if(!categoriesData.length){
-catsGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--text-dim);font-size:13px;line-height:2;font-weight:600">📺<br>لا توجد أقسام متاحة حالياً<br>تابع قناتنا على تيليجرام ليصلك كل جديد</div>';
-}
-}, 1500);
-return;
-}
-catsGrid.innerHTML = categoriesData.map(function(cat,i){
-var logo = cat.logo ? '<img class="card-logo" src="'+cat.logo+'" onerror="this.outerHTML=\'<div class=&quot;card-logo placeholder&quot;>📺</div>\'" alt="">' : '<div class="card-logo placeholder">📺</div>';
-return '<div class="card" onclick="openCategory('+i+')">' + logo + '<div class="card-name">'+escapeHtml(cat.name||'قسم')+'</div></div>';
-}).join('');
-}
-function renderChannels(ci){
-var cat = categoriesData[ci];
-if(!cat){ backToCategories(); return; }
-catTitle.textContent = cat.name || 'قنوات القسم';
-var list = cat.channels || [];
-if(!list.length){
-channelsGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--text-dim);font-size:13px;line-height:2;font-weight:600">لا توجد قنوات في هذا القسم حالياً</div>';
-return;
-}
-channelsGrid.innerHTML = list.map(function(ch,chi){
-var logo = ch.logo ? '<img class="card-logo" src="'+ch.logo+'" onerror="this.outerHTML=\'<div class=&quot;card-logo placeholder&quot;>📺</div>\'" alt="">' : '<div class="card-logo placeholder">📺</div>';
-return '<div class="card '+(ch.live?'':'offline')+'" onclick="openChannel('+chi+')">' + logo + '<div class="card-name">'+escapeHtml(ch.name||'قناة')+'</div></div>';
-}).join('');
-}
-function renderLiveView(){
-var all = [];
-categoriesData.forEach(function(cat, ci){
-(cat.channels || []).forEach(function(ch, chi){
-all.push({ch: ch, catName: cat.name, ci: ci, chi: chi});
-});
-});
-all.sort(function(a,b){ return (b.ch.live?1:0) - (a.ch.live?1:0); });
-liveCount.textContent = all.length;
-if(!all.length){
-liveList.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--text-dim);font-size:13px;line-height:2;font-weight:600">📺<br>لا توجد قنوات متاحة حالياً</div>';
-return;
-}
-liveList.innerHTML = all.map(function(item){
-var logo = item.ch.logo ? '<img class="card-logo" src="'+item.ch.logo+'" onerror="this.outerHTML=\'<div class=&quot;card-logo placeholder&quot;>📺</div>\'" alt="">' : '<div class="card-logo placeholder">📺</div>';
-return '<div class="card '+(item.ch.live?'':'offline')+'" onclick="openLiveChannel('+item.ci+','+item.chi+')">' + logo + '<div class="card-name">'+escapeHtml(item.ch.name||'قناة')+'</div></div>';
-}).join('');
+function clearSavedCode(){
+  try{ localStorage.removeItem(ACTIVATION_KEY); }catch(e){}
 }
 
-function openCategory(i){
-currentCatIndex = i;
-viewCategories.style.display = 'none';
-viewChannels.style.display = 'block';
-viewLive.style.display = 'none';
-channelsGrid.innerHTML = loadingHtml('جاري فتح القنوات...');
-catTitle.textContent = 'جاري التحميل...';
-window.scrollTo({top:0, behavior:'smooth'});
-setTimeout(function(){ renderChannels(i); }, 400);
-}
-function backToCategories(){
-currentCatIndex = -1;
-viewCategories.style.display = 'block';
-viewChannels.style.display = 'none';
-viewLive.style.display = 'none';
-catsGrid.innerHTML = loadingHtml('جاري التحميل...');
-window.scrollTo({top:0, behavior:'smooth'});
-setTimeout(function(){ renderCategories(); }, 400);
-}
-function openChannel(chi){
-var cat = categoriesData[currentCatIndex];
-if(!cat) return;
-handleChannelClick(cat.channels[chi]);
-}
-function openLiveChannel(ci, chi){
-var cat = categoriesData[ci];
-if(!cat) return;
-handleChannelClick(cat.channels[chi]);
-}
-function handleChannelClick(ch){
-if(!ch) return;
-if(!ch.live){ showToast('القناة غير متاحة حالياً'); return; }
-if(!ch.url){ showToast('لا يوجد رابط للبث'); return; }
-openPlayerWithUrl(ch.url, ch.name);
-}
-function openPlayerWithUrl(url, name){
-showToast('جاري فتح المشغل...', 'success');
-const isHttps = url.toLowerCase().startsWith("https");
-const scheme = isHttps ? "https" : "http";
-const urlNoProto = url.replace(/^https?:\/\//i, "");
-let opened = false;
-const mark = function(){ opened = true; };
-document.addEventListener("visibilitychange", mark, { once: true });
-window.addEventListener("pagehide", mark, { once: true });
-window.addEventListener("blur", mark, { once: true });
-const intentUrl = "intent://" + urlNoProto + "#Intent;scheme=" + scheme + ";type=video/*;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.mxtech.videoplayer.ad;end";
-try{ window.location.href = intentUrl; }catch(e){}
-setTimeout(function(){ if(!opened && !document.hidden && document.visibilityState === "visible"){ try{ window.open(url, "_blank"); }catch(e){} } }, 1500);
-setTimeout(function(){ if(!opened && !document.hidden && document.visibilityState === "visible"){ showDownloadModal(); } }, 3500);
-}
-function showDownloadModal(){ downloadModal.classList.add('show'); }
-function closeDownloadModal(){ downloadModal.classList.remove('show'); }
-window.closeDownloadModal = closeDownloadModal;
-downloadModal.addEventListener("click", function(e){ if(e.target === downloadModal) closeDownloadModal(); });
+function showActivationScreen(errorMsg){
+  var s = document.getElementById('activationScreen');
+  if(s) s.classList.add('show');
 
-function navHome(){
-currentCatIndex = -1;
-viewCategories.style.display = 'block';
-viewChannels.style.display = 'none';
-viewLive.style.display = 'none';
-catsGrid.innerHTML = loadingHtml('جاري التحميل...');
-var items = document.querySelectorAll('.nav-item');
-for(var i=0;i<items.length;i++) items[i].classList.remove('active');
-if(items[0]) items[0].classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
-setTimeout(function(){ renderCategories(); }, 400);
-}
-function navLive(){
-currentCatIndex = -1;
-viewCategories.style.display = 'none';
-viewChannels.style.display = 'none';
-viewLive.style.display = 'block';
-liveList.innerHTML = loadingHtml('جاري تحميل القنوات...');
-var items = document.querySelectorAll('.nav-item');
-for(var i=0;i<items.length;i++) items[i].classList.remove('active');
-if(items[1]) items[1].classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
-setTimeout(function(){ renderLiveView(); }, 500);
-}
-window.navHome = navHome;
-window.navLive = navLive;
-window.openCategory = openCategory;
-window.backToCategories = backToCategories;
-window.openChannel = openChannel;
-window.openLiveChannel = openLiveChannel;
-</script>
+  var a = document.getElementById('app');
+  if(a){ a.style.display = 'none'; a.classList.remove('show'); }
 
-</body>
-</html>
+  var sp = document.getElementById('splash');
+  if(sp) sp.style.display = 'none';
+
+  var bn = document.getElementById('bottomNav');
+  if(bn) bn.style.display = 'none';
+
+  var inp = document.getElementById('activationInput');
+  if(inp){
+    inp.value = '';
+    inp.disabled = false;
+    try{ setTimeout(function(){ inp.focus(); }, 200); }catch(e){}
+  }
+
+  var btn = document.getElementById('activateBtn');
+  if(btn){ btn.disabled = false; btn.classList.remove('loading'); }
+
+  setActivationError(errorMsg || '');
+}
+
+function hideActivationScreen(){
+  var s = document.getElementById('activationScreen');
+  if(s) s.classList.remove('show');
+}
+
+function enterAppClean(){
+  hideActivationScreen();
+  var sp = document.getElementById('splash');
+  if(sp) sp.classList.add('hide');
+  var a = document.getElementById('app');
+  if(a){ a.style.display = 'block'; a.style.opacity = '0'; a.classList.add('show'); }
+  var bn = document.getElementById('bottomNav');
+  if(bn) bn.style.display = 'flex';
+  appStarted = true;
+  try{ setTimeout(function(){ if(a) a.style.opacity = '1'; }, 30); }catch(e){}
+}
+
+function setActivationError(msg){
+  var el = document.getElementById('activationError');
+  if(!el) return;
+  if(msg){
+    el.textContent = msg;
+    el.style.display = 'block';
+  } else {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+}
+
+function setActivationLoading(on){
+  var btn = document.getElementById('activateBtn');
+  if(!btn) return;
+  if(on){
+    btn.disabled = true;
+    btn.classList.add('loading');
+  } else {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+}
+
+function startAppFlow(){
+  var resolved = false;
+  var timeout = setTimeout(function(){
+    if(resolved) return;
+    resolved = true;
+    currentAppCode = '';
+    enterAppClean();
+    initActivationWatcher();
+  }, 5000);
+
+  try{
+    fdb.ref('app_code').once('value').then(function(snap){
+      if(resolved) return;
+      resolved = true;
+      clearTimeout(timeout);
+      currentAppCode = String(snap.val() == null ? '' : snap.val()).trim();
+      applyCodeState();
+      initActivationWatcher();
+    }).catch(function(){
+      if(resolved) return;
+      resolved = true;
+      clearTimeout(timeout);
+      currentAppCode = '';
+      enterAppClean();
+      initActivationWatcher();
+    });
+  }catch(e){
+    if(resolved) return;
+    resolved = true;
+    clearTimeout(timeout);
+    currentAppCode = '';
+    enterAppClean();
+    initActivationWatcher();
+  }
+}
+
+function applyCodeState(){
+  if(!currentAppCode){
+    enterAppClean();
+    return;
+  }
+  var saved = getSavedCode();
+  if(saved && saved === currentAppCode){
+    enterAppClean();
+  } else {
+    showActivationScreen();
+  }
+}
+
+function submitActivation(){
+  var inp = document.getElementById('activationInput');
+  if(!inp) return;
+  var val = (inp.value || '').trim();
+
+  if(!val){
+    setActivationError('من فضلك أدخل كود التفعيل');
+    return;
+  }
+
+  setActivationError('');
+  setActivationLoading(true);
+
+  var verify = function(code){
+    setActivationLoading(false);
+    if(!code){
+      currentAppCode = '';
+      enterAppClean();
+      showToast('تم فتح التطبيق — الكود اتشال', 'success');
+      return;
+    }
+    if(val === code){
+      setSavedCode(val);
+      currentAppCode = code;
+      if(inp) inp.value = '';
+      showToast('تم التفعيل بنجاح ✅', 'success');
+      setT
